@@ -1,0 +1,125 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GreenMed AI – AI Plant Expert</title>
+  <link rel="stylesheet" href="style.css?v=1.6">
+</head>
+<body data-version="1.6">
+
+<div class="app chat-open">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      🌿 <span>GreenMed AI</span>
+    </div>
+
+    <nav>
+      <button id="navIdentify" class="active" onclick="showView('identify')">🔍 Identify</button>
+      <button id="navHistory" onclick="showView('history')">📜 History</button>
+    </nav>
+
+    <div class="fact">
+      <strong>Did you know?</strong>
+      <p>There are over 390,000 plant species known to science.</p>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    
+    <!-- IDENTIFY VIEW -->
+    <div id="identifyView">
+      <h1>Discover the nature around you.</h1>
+      <p class="subtitle">
+        Identify herbal plants instantly with our AI-powered vision.
+      </p>
+
+      <!-- UPLOAD CARD -->
+      <div class="card upload-card">
+        <div class="mode-toggle">
+          <button id="modeUpload" class="mode-btn active" onclick="switchMode('upload')">📷 Upload</button>
+          <button id="modeScan" class="mode-btn" onclick="switchMode('scan')">🔍 Live Scan</button>
+        </div>
+
+        <div id="uploadMode">
+          <input type="file" id="imageInput" hidden onchange="previewImage(event)">
+          <label for="imageInput" class="drop-box" id="dropBox">
+            <div id="imagePreview" style="display: none; margin-bottom: 15px;">
+              <img id="previewImg" src="" alt="Preview" style="max-width: 100%; border-radius: 8px;">
+            </div>
+            <div id="uploadPrompt">
+              ⬆️ <br>
+              <span data-en="Drop your plant image here" data-te="మీ మొక్క చిత్రాన్ని ఇక్కడ వేయండి" data-hi="अपनी पौधे की छवि यहाँ डालें">Drop your plant image here</span>
+              <small data-en="or click to browse (JPG, PNG)" data-te="లేదా బ్రౌజ్ చేయడానికి క్లిక్ చేయండి" data-hi="या ब्राउज़ करने के लिए क्लिक करें">or click to browse (JPG, PNG)</small>
+            </div>
+          </label>
+          <button class="identify-btn" onclick="predict()" data-en="Identify Plant" data-te="మొక్కను గుర్తించండి" data-hi="पौधे की पहचान करें">Identify Plant</button>
+        </div>
+
+        <div id="scanMode" class="hidden">
+          <div class="camera-container">
+            <video id="video" autoplay playsinline></video>
+            <canvas id="canvas" style="display:none"></canvas>
+            <div id="cameraStatus" class="camera-status"></div>
+          </div>
+          <div class="camera-controls">
+            <button id="startCamera" class="camera-btn start" onclick="startCamera()">🎥 Start Camera</button>
+            <button id="capturePhoto" class="camera-btn capture hidden" onclick="capturePhoto()">📸 Capture & Identify</button>
+            <button id="stopCamera" class="camera-btn stop hidden" onclick="stopCamera()">✖ Stop</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULT -->
+      <div id="result" class="card result-card hidden"></div>
+    </div>
+
+    <!-- HISTORY VIEW -->
+    <div id="historyView" class="hidden">
+      <h1>Your Identification History</h1>
+      <p class="subtitle">Review your past plant discoveries.</p>
+      <div id="historyList" class="history-grid">
+        <!-- History items will be injected here -->
+      </div>
+      <button class="clear-history-btn" onclick="clearHistory()">Clear All History</button>
+    </div>
+
+  </main>
+</div>
+
+<!-- CHATBOT -->
+<div class="chatbot-container" id="chatbot">
+  <div class="chat-header">
+    <div class="chat-title" onclick="toggleChat()">💬 GreenMed AI Assistant</div>
+    <div class="chat-lang-toggle">
+      <button id="langEn" class="lang-btn active" onclick="setLanguage('en')">EN</button>
+      <button id="langTe" class="lang-btn" onclick="setLanguage('te')">తెలుగు</button>
+      <button id="langHi" class="lang-btn" onclick="setLanguage('hi')">हिन्दी</button>
+    </div>
+    <div class="chat-toggle" onclick="toggleChat()">
+      <span class="toggle-icon">▼</span>
+    </div>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-messages" id="chatMessages">
+      <div class="message-wrapper bot" 
+           data-en="Hello! I'm your GreenMed AI assistant. Ask me about herbal remedies for any health concerns!" 
+           data-te="నమస్కారం! నేను మీ గ్రీన్ మెడ్ AI అసిస్టెంట్ ని. ఏదైనా ఆరోగ్య సమస్యలకు మూలికా నివారణల గురించి నన్ను అడగండి!"
+           data-hi="नमस्ते! मैं आपका ग्रीनमेड AI सहायक हूँ। किसी भी स्वास्थ्य संबंधी चिंता के लिए मुझसे हर्बल उपचार के बारे में पूछें!">
+        <div class="message bot">
+          Hello! I'm your GreenMed AI assistant. Ask me about herbal remedies for any health concerns!
+        </div>
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <button id="micBtn" class="mic-btn" onclick="toggleVoiceInput()" title="Voice Input">🎤</button>
+      <input type="text" id="chatInput" placeholder="Type your message..." onkeypress="handleChatKey(event)">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js?v=1.6"></script>
+</body>
+</html>

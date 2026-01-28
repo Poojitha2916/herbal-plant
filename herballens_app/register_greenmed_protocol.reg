@@ -1,0 +1,15 @@
+Windows Registry Editor Version 5.00
+
+; Registers a per-user URL protocol handler `greenmed:` that runs the launcher
+; No admin required — writes under HKCU\Software\Classes
+
+[HKEY_CURRENT_USER\Software\Classes\greenmed]
+@="URL:GreenMed Protocol"
+"URL Protocol"=""
+
+[HKEY_CURRENT_USER\Software\Classes\greenmed\shell]
+
+[HKEY_CURRENT_USER\Software\Classes\greenmed\shell\open\command]
+@="\"C:\\Windows\\System32\\cmd.exe\" /c \"\"C:\\Users\\POOJITHA\\OneDrive\\Desktop\\herballens_app\\oneclick_run.bat\" \"%1\"\""
+
+; If your project lives in a different location, open this file in a text editor and update the path above.

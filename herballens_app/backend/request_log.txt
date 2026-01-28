@@ -1,0 +1,57 @@
+
+--- Prediction Request at 2026-01-20 18:01:17.689312 ---
+Client status: initialized
+
+--- Prediction Request at 2026-01-20 18:02:32.122293 ---
+Client status: initialized
+
+--- Prediction Request at 2026-01-20 18:06:58.938126 ---
+Client status: initialized
+
+--- Prediction Request at 2026-01-20 18:22:38.549565 ---
+Client status: initialized
+
+--- Prediction Request at 2026-01-20 18:24:24.010590 ---
+Client status: initialized
+
+--- Prediction Request at 2026-01-20 18:26:34.298713 ---
+Client status: initialized
+
+--- Prediction Request at 2026-01-20 18:31:20.448399 ---
+Client status: initialized
+
+--- Prediction Request at 2026-01-20 18:32:30.200560 ---
+Client status: initialized
+
+--- Prediction Request at 2026-01-20 18:39:48.368097 ---
+Client status: initialized
+
+--- Prediction Request at 2026-01-20 18:42:18.943082 ---
+Client status: initialized
+
+--- Prediction Request at 2026-01-20 18:48:33.076251 ---
+Client status: initialized
+
+--- Chat at 2026-01-20 19:58:21.517391 ---
+{
+  "query": "cold",
+  "response": "I'm sorry, I couldn't find a specific herbal remedy for that. Please consult a professional herbalist or a doctor for guidance. ",
+  "source": "Local Fallback"
+}
+
+--- Chat at 2026-01-20 19:58:32.406175 ---
+{
+  "query": "cold",
+  "response": "I'm sorry, I couldn't find a specific herbal remedy for that. Please consult a professional herbalist or a doctor for guidance. ",
+  "source": "Local Fallback"
+}
+
+--- Prediction Error at 2026-01-20 20:00:09.992067 ---
+{
+  "error": "name 'io' is not defined"
+}
+
+--- Prediction Error at 2026-01-20 20:01:14.029904 ---
+{
+  "error": "name 'io' is not defined"
+}
